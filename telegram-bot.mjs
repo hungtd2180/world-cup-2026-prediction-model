@@ -23,7 +23,7 @@ try {
 } catch (e) {
   // Ignore
 }
-
+const model = process.env.DEEPSEEK_MODEL || "AI";
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token || token.startsWith("YOUR_")) {
   console.error("Error: TELEGRAM_BOT_TOKEN is not configured in .env file.");
@@ -172,18 +172,25 @@ async function sendTelegramMessage(chatId, text, replyToMessageId = null) {
     payload.reply_to_message_id = replyToMessageId;
   }
 
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      console.error(`Failed to send message: ${res.status}`, await res.text());
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error(`Failed to send message: ${res.status} ${await res.text()}`);
+      }
+      return; // success
+    } catch (e) {
+      console.error(`[Telegram API] Error (Attempt ${attempt}/3):`, e.message);
+      if (attempt < 3) {
+        await new Promise(r => setTimeout(r, 2000));
+      }
     }
-  } catch (e) {
-    console.error("Error sending message to Telegram:", e);
   }
+  console.error("Failed to send message to Telegram after 3 attempts.");
 }
 
 async function handlePredict(chatId, messageId, cleanText) {
@@ -289,7 +296,8 @@ async function handlePredict(chatId, messageId, cleanText) {
     return;
   }
 
-  // Determine home bonus (fixture schedule overrides when user omits home team)
+  // Determine home bonus (only host countries get home advantage in WC 2026)
+  const HOSTS = new Set(["usa", "canada", "mexico"]);
   let hb = 0;
   let venueLabel = "sân trung lập";
   if (homeInput) {
@@ -301,12 +309,24 @@ async function handlePredict(chatId, messageId, cleanText) {
       hb = -75;
       venueLabel = `${getTeamName(slugB)} sân nhà`;
     }
-  } else if (fixture.homeSlug === slugA) {
-    hb = 75;
-    venueLabel = `${getTeamName(slugA)} sân nhà`;
-  } else if (fixture.homeSlug === slugB) {
-    hb = -75;
-    venueLabel = `${getTeamName(slugB)} sân nhà`;
+  } else {
+    const isAHost = HOSTS.has(slugA);
+    const isBHost = HOSTS.has(slugB);
+    if (isAHost && !isBHost) {
+      hb = 75;
+      venueLabel = `${getTeamName(slugA)} sân nhà`;
+    } else if (!isAHost && isBHost) {
+      hb = -75;
+      venueLabel = `${getTeamName(slugB)} sân nhà`;
+    } else if (isAHost && isBHost) {
+      if (fixture.homeSlug === slugA) {
+        hb = 75;
+        venueLabel = `${getTeamName(slugA)} sân nhà`;
+      } else if (fixture.homeSlug === slugB) {
+        hb = -75;
+        venueLabel = `${getTeamName(slugB)} sân nhà`;
+      }
+    }
   }
 
   const fixtureDate = fixture.date ? fixture.date.split("-").reverse().join("/") : null;
@@ -379,7 +399,7 @@ ${flagB} <b>${escapeHTML(displayB)} thắng:</b> ${(p.winB * 100).toFixed(1)}%
 ${flagA} ${escapeHTML(displayA)}: <b>${p.expectedGoalsA.toFixed(2)}</b> bàn
 ${flagB} ${escapeHTML(displayB)}: <b>${p.expectedGoalsB.toFixed(2)}</b> bàn
 
-📝 <b>NHẬN ĐỊNH CHUYÊN GIA (AI)</b>
+📝 <b>NHẬN ĐỊNH CHUYÊN GIA (${model})</b>
 ${escapeHTML(aiText)}`;
 
   await sendTelegramMessage(chatId, response, messageId);
@@ -533,7 +553,7 @@ Bot sử dụng mô hình toán học thống kê:
 • <b>Elo Rating:</b> Hiệu chuẩn liên tục từ kết quả thi đấu quốc tế.
 • <b>Dixon-Coles Poisson:</b> Ước lượng số bàn thắng kỳ vọng và tỉ số.
 • <b>Monte Carlo:</b> Giả lập giải đấu 10,000 lần.
-• <b>AI Gemini:</b> Nhận định phân tích chiến thuật, chuyên môn.
+• <b>AI DeepSeek:</b> Nhận định phân tích chiến thuật, chuyên môn.
 
 ✍️ <b>CÁC CÂU LỆNH HỖ TRỢ:</b>
 👉 <code>/predict &lt;đội A&gt; vs &lt;đội B&gt;</code> : Dự đoán trận đấu <b>đã có trên lịch</b> WC 2026 (Ví dụ: <code>/predict Canada vs Bosnia</code>)
@@ -584,14 +604,26 @@ async function predictAndSendMatch(chatId, fixture) {
   }
   
   // Determine home bonus
+  // Determine home bonus (only host countries get home advantage in WC 2026)
+  const HOSTS = new Set(["usa", "canada", "mexico"]);
   let hb = 0;
   let venueLabel = "sân trung lập";
-  if (fixture.homeSlug === slugA) {
+  const isAHost = HOSTS.has(slugA);
+  const isBHost = HOSTS.has(slugB);
+  if (isAHost && !isBHost) {
     hb = 75;
     venueLabel = `${getTeamName(slugA)} sân nhà`;
-  } else if (fixture.homeSlug === slugB) {
+  } else if (!isAHost && isBHost) {
     hb = -75;
     venueLabel = `${getTeamName(slugB)} sân nhà`;
+  } else if (isAHost && isBHost) {
+    if (fixture.homeSlug === slugA) {
+      hb = 75;
+      venueLabel = `${getTeamName(slugA)} sân nhà`;
+    } else if (fixture.homeSlug === slugB) {
+      hb = -75;
+      venueLabel = `${getTeamName(slugB)} sân nhà`;
+    }
   }
   
   const fixtureDate = fixture.date ? fixture.date.split("-").reverse().join("/") : null;
@@ -647,24 +679,18 @@ async function runDailyPredictions() {
   const fixtures = Array.from(loadWcFixtures().values());
   const todayMatches = fixtures.filter(m => m.date === todayStr);
   
+  const todayParts = todayStr.split("-");
+  const displayPeriod = `${todayParts[2]}/${todayParts[1]}/${todayParts[0]}`;
+  
   if (todayMatches.length === 0) {
     console.log(`[Scheduler] No matches scheduled for database date ${todayStr}.`);
-    // Format tomorrow's date for display
-    const tomorrowDate = new Date();
-    tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-    const tomorrowDisplayStr = getLocalDateStr(tomorrowDate).split("-").reverse().join("/");
-    await sendTelegramMessage(targetChatId, `📅 <b>LỊCH THI ĐẤU NGÀY MAI (${tomorrowDisplayStr})</b>\n\nKhông có trận đấu nào diễn ra.`);
+    await sendTelegramMessage(targetChatId, `📅 <b>LỊCH THI ĐẤU (${displayPeriod})</b>\n\nKhông có trận đấu nào diễn ra.`);
     return;
   }
   
   console.log(`[Scheduler] Found ${todayMatches.length} match(es) for database date ${todayStr}. Sending predictions...`);
   
-  // Calculate tomorrow's local date for display
-  const tomorrowDate = new Date();
-  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-  const tomorrowDisplayStr = getLocalDateStr(tomorrowDate).split("-").reverse().join("/");
-  
-  await sendTelegramMessage(targetChatId, `📅 <b>DỰ ĐOÁN & NHẬN ĐỊNH CÁC TRẬN ĐẤU NGÀY MAI (${tomorrowDisplayStr})</b>`);
+  await sendTelegramMessage(targetChatId, `📅 <b>DỰ ĐOÁN & NHẬN ĐỊNH CÁC TRẬN ĐẤU (${displayPeriod})</b>`);
   
   for (const match of todayMatches) {
     try {

@@ -17,8 +17,37 @@ try {
   // Ignore if .env file doesn't exist
 }
 
+function getRecentForm(slug, display) {
+  let formText = `- ${display}:\n`;
+  let wcMatches = [];
+  try {
+    const wcData = JSON.parse(readFileSync(new URL("./data/wc2026-results.json", import.meta.url), "utf8"));
+    wcMatches = wcData.matches.filter(m => (m.t1 === slug || m.t2 === slug) && (m.status === "FT" || m.status === "AET" || m.status === "PEN"));
+  } catch(e) {}
+
+  if (wcMatches.length > 0) {
+    formText += "  + Tại World Cup 2026: ";
+    formText += wcMatches.map(m => `[${m.date}] ${m.team1} ${m.g1}-${m.g2} ${m.team2}`).join(", ") + "\n";
+  } else {
+    formText += "  + Chưa thi đấu trận nào tại vòng chung kết World Cup 2026.\n";
+  }
+
+  let recentMatches = [];
+  try {
+    const allData = JSON.parse(readFileSync(new URL("./data/results.json", import.meta.url), "utf8"));
+    const played = allData.matches.filter(m => (m.homeSlug === slug || m.awaySlug === slug) && m.hg != null && m.ag != null);
+    recentMatches = played.slice(-3);
+  } catch(e) {}
+
+  if (recentMatches.length > 0) {
+    formText += "  + Các trận đấu trước đó (Giao hữu/Vòng loại): ";
+    formText += recentMatches.map(m => `[${m.date}] ${m.homeName} ${m.hg}-${m.ag} ${m.awayName}`).join(", ") + "\n";
+  }
+  return formText;
+}
+
 /**
- * Generates match analysis using the Google Gemini API.
+ * Generates match analysis using the DeepSeek API.
  * Falls back to a statistical rule-based text if the API fails or is not configured.
  *
  * @param {string} teamA Name of Team A
@@ -29,7 +58,8 @@ try {
  * @returns {Promise<string>} Analysis text in Vietnamese
  */
 export async function getMatchAnalysis(teamA, teamB, eloA, eloB, probs) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.API_KEY;
+  const model = process.env.MODEL || "deepseek-v4-flash";
 
   const displayA = teamA.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const displayB = teamB.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -40,65 +70,83 @@ export async function getMatchAnalysis(teamA, teamB, eloA, eloB, probs) {
   const xGA = probs.expectedGoalsA.toFixed(2);
   const xGB = probs.expectedGoalsB.toFixed(2);
 
+  const formA = getRecentForm(teamA, displayA);
+  const formB = getRecentForm(teamB, displayB);
+
   const prompt = `Bạn là một nhà phân tích bóng đá chuyên nghiệp cấp cao.
-Hãy sử dụng công cụ tìm kiếm trên internet để lấy các thông tin sau cho trận đấu sắp tới giữa ${displayA} và ${displayB} trong khuôn khổ World Cup 2026:
-1. Lịch sử đối đầu gần nhất giữa hai đội tuyển.
-2. Phong độ thi đấu trong 5 trận gần nhất của mỗi đội.
-3. Tình hình nhân sự, chấn thương, phong độ của các cầu thủ chủ chốt (key players) của hai đội ở thời điểm hiện tại.
-Tên của hai đội có thể là tiếng Anh hoặc tiếng Việt (Ví dụ: Spain, Germany, Tây Ban Nha, Đức). Hãy tìm kiếm bằng cả hai ngôn ngữ nếu cần thiết.
+Vui lòng dự đoán tỷ số trận đấu giữa ${displayA} vs ${displayB} tại World Cup 2026.
 
-Dựa trên các thông tin tìm kiếm được và các số liệu thống kê mô hình dưới đây, hãy viết một bài nhận định bóng đá chuyên sâu:
-- ${displayA}: Elo Rating hiện tại là ${eloA}. Cơ hội chiến thắng: ${winPctA}%. Bàn thắng kỳ vọng (xG): ${xGA}.
-- ${displayB}: Elo Rating hiện tại là ${eloB}. Cơ hội chiến thắng: ${winPctB}%. Bàn thắng kỳ vọng (xG): ${xGB}.
-- Khả năng hòa: ${drawPct}%.
+Hãy phân tích dựa trên các yếu tố sau (kết hợp với dữ kiện được cung cấp bên dưới):
+- Phong độ và thành tích gần đây của cả hai đội.
+- Lịch sử đối đầu (H2H) (nếu có trong chuỗi trận gần đây).
+- Lực lượng, đội hình dự kiến và chiến thuật của hai bên (dựa trên kiến thức chuyên môn của bạn).
+- Các yếu tố khác (ví dụ: áp lực giải đấu, điều kiện sân bãi, sức mạnh hiện tại dựa trên chỉ số Elo).
 
-Yêu cầu cụ thể:
-1. Viết bằng Tiếng Việt với văn phong sắc sảo, chuyên sâu, giống như một nhà báo thể thao hay bình luận viên bóng đá chuyên nghiệp.
-2. Nội dung phân tích phải kết hợp nhuần nhuyễn giữa số liệu thống kê (Elo, xG) và thông tin thực tế từ internet (lịch sử đối đầu, phong độ gần đây, cầu thủ chủ chốt).
-3. Viết khoảng 200-350 từ, chia thành 3-4 đoạn rõ ràng.
-4. Đưa ra dự đoán ngắn gọn về kịch bản/tỷ số khả dĩ (trong 90') ở cuối bài.
-5. Chỉ trả về plain text thuần: KHÔNG dùng markdown (** ## *), KHÔNG dùng HTML (<b> <i>), KHÔNG viết tiêu đề — đi thẳng vào nội dung phân tích.`;
+[DỮ LIỆU ĐẦU VÀO CHO PHÂN TÍCH]
+- Sức mạnh & Tỷ lệ dự đoán (Mô hình Dixon-Coles & Elo):
+  + ${displayA}: Elo Rating ${eloA} | Tỷ lệ thắng: ${winPctA}% | xG (Bàn thắng kỳ vọng): ${xGA}
+  + ${displayB}: Elo Rating ${eloB} | Tỷ lệ thắng: ${winPctB}% | xG (Bàn thắng kỳ vọng): ${xGB}
+  + Tỷ lệ hòa: ${drawPct}%
+- Phong độ & Thành tích gần đây:
+${formA}
+${formB}
+
+Sau khi phân tích, hãy đưa ra:
+- Kết quả trận đấu (Thắng/Hòa/Thua).
+- Tỷ số cụ thể.
+- Lý do chính cho dự đoán của bạn.
+
+Yêu cầu định dạng:
+Viết bằng Tiếng Việt, văn phong sắc sảo như một chuyên gia. Viết khoảng 250-400 từ.
+Chỉ trả về plain text thuần: KHÔNG dùng markdown (** ## *), KHÔNG dùng HTML, đi thẳng vào nội dung phân tích và dự đoán.`;
 
   if (!apiKey || apiKey.startsWith("YOUR_")) {
-    console.log("Gemini API key is not configured. Using rule-based statistical fallback.");
+    console.log("DeepSeek API key is not configured. Using rule-based statistical fallback.");
     return generateFallbackAnalysis(displayA, displayB, eloA, eloB, probs);
   }
 
-  try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": `${apiKey}` },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: {
-          maxOutputTokens: 8192,
-          temperature: 0.5
-        }
-      })
-    });
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const url = `https://api.deepseek.com/v1/chat/completions`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: [
+            { role: "user", content: prompt }
+          ],
+          stream: false
+        })
+      });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`Gemini API returned status ${response.status}: ${errText}`);
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`DeepSeek API returned status ${response.status}: ${errText}`);
+      }
+
+      const data = await response.json();
+      const analysis = data.choices?.[0]?.message?.content || "";
+      if (!analysis.trim()) throw new Error("Empty response from DeepSeek API");
+
+      const cleaned = sanitizeAiText(analysis);
+      if (cleaned.length < 80) {
+        throw new Error(`DeepSeek response too short (${cleaned.length} chars)`);
+      }
+      return cleaned;
+    } catch (error) {
+      console.error(`DeepSeek API error (Attempt ${attempt}/3):`, error.message);
+      if (attempt < 3) {
+        await new Promise(r => setTimeout(r, 2000));
+      }
     }
-
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    const parts = candidate?.content?.parts || [];
-    const analysis = parts.map(p => p.text || "").join("").trim();
-    if (!analysis) throw new Error("Empty response from Gemini API");
-
-    const cleaned = sanitizeAiText(analysis);
-    if (cleaned.length < 80) {
-      throw new Error(`Gemini response too short (${cleaned.length} chars, finishReason=${candidate?.finishReason})`);
-    }
-    return cleaned;
-  } catch (error) {
-    console.error("Gemini API error, falling back:", error.message);
-    return generateFallbackAnalysis(displayA, displayB, eloA, eloB, probs);
   }
+
+  console.log("All 3 DeepSeek retries failed, falling back...");
+  return generateFallbackAnalysis(displayA, displayB, eloA, eloB, probs);
 }
 
 function sanitizeAiText(text) {

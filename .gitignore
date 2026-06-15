@@ -1,3 +1,8 @@
 node_modules/
 *.log
 .DS_Store
+/.idea/world-cup-2026-prediction-model.iml
+/.idea/vcs.xml
+/wc-fixtures.mjs
+/.idea/modules.xml
+/.idea/misc.xml

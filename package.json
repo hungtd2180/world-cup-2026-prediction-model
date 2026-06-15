@@ -6,7 +6,10 @@
   "scripts": {
     "calibrate": "node calibrate.mjs",
     "backtest": "node backtest.mjs",
-    "predict": "node predict.mjs"
+    "predict": "node predict.mjs",
+    "update-data": "node update-results.mjs",
+    "simulate": "node simulate-tournament.mjs",
+    "bot": "node telegram-bot.mjs"
   },
   "keywords": [
     "world-cup-2026", "fifa", "football", "soccer", "predictions", "elo",

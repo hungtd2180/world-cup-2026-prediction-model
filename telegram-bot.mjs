@@ -6,6 +6,7 @@ import { matchProb } from "./elo.mjs";
 import { getTeamName } from "./simulate-tournament.mjs";
 import { getMatchAnalysis } from "./ai-analyst.mjs";
 import { loadWcFixtures } from "./wc-fixtures.mjs";
+import { updateOdds } from "./update-odds.mjs";
 
 // Load environment variables from .env manually (zero-dependency)
 try {
@@ -310,7 +311,7 @@ async function startScheduler() {
       console.error("[Scheduler] Error running daily predictions:", e);
     }
     
-    // Repeat daily
+    // Repeat daily for predictions
     setInterval(async () => {
       const dailyRunStr = getLocalDateStr(new Date());
       console.log(`[Scheduler] Executing scheduled 8:00 AM run...`);
@@ -322,6 +323,34 @@ async function startScheduler() {
       }
     }, 24 * 60 * 60 * 1000);
   }, msToNext);
+
+  // ----------------------------------------------------
+  // Calculate milliseconds until next midnight (0:00 AM)
+  const midnightTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+  if (now >= midnightTarget) {
+    midnightTarget.setDate(midnightTarget.getDate() + 1);
+  }
+  const msToMidnight = midnightTarget.getTime() - now.getTime();
+  console.log(`[Scheduler] Next odds update scheduled at: ${midnightTarget.toString()} (in ${(msToMidnight / 3600000).toFixed(2)} hours)`);
+
+  setTimeout(async () => {
+    console.log(`[Scheduler] Executing scheduled 0:00 AM odds update...`);
+    try {
+      await updateOdds();
+    } catch (e) {
+      console.error("[Scheduler] Error running odds update:", e);
+    }
+    
+    // Repeat daily for odds
+    setInterval(async () => {
+      console.log(`[Scheduler] Executing scheduled 0:00 AM odds update...`);
+      try {
+        await updateOdds();
+      } catch (e) {
+        console.error("[Scheduler] Error running odds update:", e);
+      }
+    }, 24 * 60 * 60 * 1000);
+  }, msToMidnight);
 }
 
 console.log("--------------------------------------------------");

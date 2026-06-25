@@ -1,0 +1,565 @@
+{
+  "updatedAt": "2026-06-16T04:19:36.442Z",
+  "matches": [
+    {
+      "homeTeam": "france",
+      "awayTeam": "senegal",
+      "ahLine": "0 : 1",
+      "ahRateA": "1.825",
+      "ahRateB": "2.075",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.90",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "iraq",
+      "awayTeam": "norway",
+      "ahLine": "2 : 0",
+      "ahRateA": "1.85",
+      "ahRateB": "2.05",
+      "ouLine": "3",
+      "ouRateA": "1.975",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "argentina",
+      "awayTeam": "algeria",
+      "ahLine": "0 : 1 1/4",
+      "ahRateA": "1.975",
+      "ahRateB": "1.925",
+      "ouLine": "2 1/2",
+      "ouRateA": "2.00",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "austria",
+      "awayTeam": "jordan",
+      "ahLine": "0 : 1 1/2",
+      "ahRateA": "2.05",
+      "ahRateB": "1.85",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.90",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "portugal",
+      "awayTeam": "democratic rep congo",
+      "ahLine": "0 : 1 1/2",
+      "ahRateA": "1.85",
+      "ahRateB": "2.025",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "england",
+      "awayTeam": "croatia",
+      "ahLine": "0 : 3/4",
+      "ahRateA": "1.95",
+      "ahRateB": "1.90",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "ghana",
+      "awayTeam": "panama",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.925",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "2.025",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "uzbekistan",
+      "awayTeam": "colombia",
+      "ahLine": "1 1/4 : 0",
+      "ahRateA": "1.975",
+      "ahRateB": "1.90",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.975",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "czech republic",
+      "awayTeam": "south africa",
+      "ahLine": "0 : 3/4",
+      "ahRateA": "2.025",
+      "ahRateB": "1.85",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.85",
+      "ouRateB": "2.025"
+    },
+    {
+      "homeTeam": "switzerland",
+      "awayTeam": "bosnia herzegovina",
+      "ahLine": "0 : 1",
+      "ahRateA": "2.00",
+      "ahRateB": "1.875",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.90",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "canada",
+      "awayTeam": "qatar",
+      "ahLine": "0 : 1 1/2",
+      "ahRateA": "1.85",
+      "ahRateB": "2.025",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.975",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "mexico",
+      "awayTeam": "south korea",
+      "ahLine": "0 : 1/2",
+      "ahRateA": "2.025",
+      "ahRateB": "1.85",
+      "ouLine": "2",
+      "ouRateA": "1.775",
+      "ouRateB": "2.075"
+    },
+    {
+      "homeTeam": "usa",
+      "awayTeam": "australia",
+      "ahLine": "0 : 1",
+      "ahRateA": "2.10",
+      "ahRateB": "1.80",
+      "ouLine": "2 1/2",
+      "ouRateA": "2.00",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "scotland",
+      "awayTeam": "morocco",
+      "ahLine": "3/4 : 0",
+      "ahRateA": "1.90",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "brazil",
+      "awayTeam": "haiti",
+      "ahLine": "0 : 2 1/2",
+      "ahRateA": "1.95",
+      "ahRateB": "1.925",
+      "ouLine": "3 1/2",
+      "ouRateA": "1.925",
+      "ouRateB": "1.925"
+    },
+    {
+      "homeTeam": "turkey",
+      "awayTeam": "paraguay",
+      "ahLine": "0 : 1/2",
+      "ahRateA": "2.025",
+      "ahRateB": "1.85",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.90",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "netherlands",
+      "awayTeam": "sweden",
+      "ahLine": "0 : 3/4",
+      "ahRateA": "1.925",
+      "ahRateB": "1.95",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.90",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "germany",
+      "awayTeam": "ivory coast",
+      "ahLine": "0 : 1",
+      "ahRateA": "1.925",
+      "ahRateB": "1.95",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.875",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "ecuador",
+      "awayTeam": "curacao",
+      "ahLine": "0 : 2 1/2",
+      "ahRateA": "1.975",
+      "ahRateB": "1.875",
+      "ouLine": "3 1/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "tunisia",
+      "awayTeam": "japan",
+      "ahLine": "1 : 0",
+      "ahRateA": "1.90",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.85",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "spain",
+      "awayTeam": "saudi arabia",
+      "ahLine": "0 : 2 1/2",
+      "ahRateA": "2.00",
+      "ahRateB": "1.825",
+      "ouLine": "3 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.825"
+    },
+    {
+      "homeTeam": "belgium",
+      "awayTeam": "iran",
+      "ahLine": "0 : 1 1/4",
+      "ahRateA": "1.95",
+      "ahRateB": "1.90",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.90",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "uruguay",
+      "awayTeam": "cape verde",
+      "ahLine": "0 : 1",
+      "ahRateA": "1.90",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "new zealand",
+      "awayTeam": "egypt",
+      "ahLine": "3/4 : 0",
+      "ahRateA": "2.125",
+      "ahRateB": "1.775",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "argentina",
+      "awayTeam": "austria",
+      "ahLine": "0 : 3/4",
+      "ahRateA": "1.75",
+      "ahRateB": "2.10",
+      "ouLine": "2 1/2",
+      "ouRateA": "2.00",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "france",
+      "awayTeam": "iraq",
+      "ahLine": "0 : 2 1/4",
+      "ahRateA": "1.75",
+      "ahRateB": "2.10",
+      "ouLine": "3 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "norway",
+      "awayTeam": "senegal",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.875",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.925",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "jordan",
+      "awayTeam": "algeria",
+      "ahLine": "1 1/4 : 0",
+      "ahRateA": "1.75",
+      "ahRateB": "2.15",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.95",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "portugal",
+      "awayTeam": "uzbekistan",
+      "ahLine": "0 : 1 3/4",
+      "ahRateA": "1.925",
+      "ahRateB": "1.925",
+      "ouLine": "3",
+      "ouRateA": "1.95",
+      "ouRateB": "1.875"
+    },
+    {
+      "homeTeam": "england",
+      "awayTeam": "ghana",
+      "ahLine": "0 : 1 1/2",
+      "ahRateA": "1.95",
+      "ahRateB": "1.90",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "panama",
+      "awayTeam": "croatia",
+      "ahLine": "1 : 0",
+      "ahRateA": "1.875",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.825",
+      "ouRateB": "2.025"
+    },
+    {
+      "homeTeam": "colombia",
+      "awayTeam": "democratic rep congo",
+      "ahLine": "0 : 1 1/4",
+      "ahRateA": "2.075",
+      "ahRateB": "1.775",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.925"
+    },
+    {
+      "homeTeam": "bosnia herzegovina",
+      "awayTeam": "qatar",
+      "ahLine": "0 : 1",
+      "ahRateA": "2.025",
+      "ahRateB": "1.825",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.825",
+      "ouRateB": "2.025"
+    },
+    {
+      "homeTeam": "switzerland",
+      "awayTeam": "canada",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.80",
+      "ahRateB": "2.025",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.85",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "morocco",
+      "awayTeam": "haiti",
+      "ahLine": "0 : 1 1/2",
+      "ahRateA": "1.825",
+      "ahRateB": "2.00",
+      "ouLine": "3",
+      "ouRateA": "1.975",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "scotland",
+      "awayTeam": "brazil",
+      "ahLine": "1 1/4 : 0",
+      "ahRateA": "1.875",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.825",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "czech republic",
+      "awayTeam": "mexico",
+      "ahLine": "1/2 : 0",
+      "ahRateA": "2.025",
+      "ahRateB": "1.80",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.90",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "south africa",
+      "awayTeam": "south korea",
+      "ahLine": "1 : 0",
+      "ahRateA": "1.80",
+      "ahRateB": "2.075",
+      "ouLine": "2 1/2",
+      "ouRateA": "2.025",
+      "ouRateB": "1.825"
+    },
+    {
+      "homeTeam": "curacao",
+      "awayTeam": "ivory coast",
+      "ahLine": "2 1/4 : 0",
+      "ahRateA": "1.925",
+      "ahRateB": "1.925",
+      "ouLine": "3 1/4",
+      "ouRateA": "1.925",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "ecuador",
+      "awayTeam": "germany",
+      "ahLine": "3/4 : 0",
+      "ahRateA": "1.90",
+      "ahRateB": "1.95",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.925",
+      "ouRateB": "1.925"
+    },
+    {
+      "homeTeam": "japan",
+      "awayTeam": "sweden",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.875",
+      "ahRateB": "1.975",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.80",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "tunisia",
+      "awayTeam": "netherlands",
+      "ahLine": "1 1/2 : 0",
+      "ahRateA": "1.925",
+      "ahRateB": "1.925",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.90",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "paraguay",
+      "awayTeam": "australia",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.875",
+      "ahRateB": "1.95",
+      "ouLine": "2 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.825"
+    },
+    {
+      "homeTeam": "turkey",
+      "awayTeam": "usa",
+      "ahLine": "0 : 0",
+      "ahRateA": "2.075",
+      "ahRateB": "1.775",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.825",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "norway",
+      "awayTeam": "france",
+      "ahLine": "1/2 : 0",
+      "ahRateA": "2.00",
+      "ahRateB": "1.85",
+      "ouLine": "2 1/2",
+      "ouRateA": "2.00",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "senegal",
+      "awayTeam": "iraq",
+      "ahLine": "0 : 1 1/4",
+      "ahRateA": "1.925",
+      "ahRateB": "1.925",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.925",
+      "ouRateB": "1.925"
+    },
+    {
+      "homeTeam": "cape verde",
+      "awayTeam": "saudi arabia",
+      "ahLine": "0 : 0",
+      "ahRateA": "2.00",
+      "ahRateB": "1.85",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.875",
+      "ouRateB": "1.95"
+    },
+    {
+      "homeTeam": "uruguay",
+      "awayTeam": "spain",
+      "ahLine": "1 : 0",
+      "ahRateA": "1.925",
+      "ahRateB": "1.90",
+      "ouLine": "2 1/2",
+      "ouRateA": "1.85",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "egypt",
+      "awayTeam": "iran",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.775",
+      "ahRateB": "2.05",
+      "ouLine": "2",
+      "ouRateA": "1.925",
+      "ouRateB": "1.90"
+    },
+    {
+      "homeTeam": "new zealand",
+      "awayTeam": "belgium",
+      "ahLine": "1 3/4 : 0",
+      "ahRateA": "1.925",
+      "ahRateB": "1.925",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.85",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "croatia",
+      "awayTeam": "ghana",
+      "ahLine": "0 : 3/4",
+      "ahRateA": "1.825",
+      "ahRateB": "2.025",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.825",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "panama",
+      "awayTeam": "england",
+      "ahLine": "1 3/4 : 0",
+      "ahRateA": "1.825",
+      "ahRateB": "2.00",
+      "ouLine": "2 3/4",
+      "ouRateA": "1.80",
+      "ouRateB": "2.05"
+    },
+    {
+      "homeTeam": "colombia",
+      "awayTeam": "portugal",
+      "ahLine": "1/4 : 0",
+      "ahRateA": "2.00",
+      "ahRateB": "1.80",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.85",
+      "ouRateB": "2.00"
+    },
+    {
+      "homeTeam": "democratic rep congo",
+      "awayTeam": "uzbekistan",
+      "ahLine": "0 : 1/4",
+      "ahRateA": "1.95",
+      "ahRateB": "1.90",
+      "ouLine": "2 1/4",
+      "ouRateA": "2.00",
+      "ouRateB": "1.85"
+    },
+    {
+      "homeTeam": "algeria",
+      "awayTeam": "austria",
+      "ahLine": "1/4 : 0",
+      "ahRateA": "2.00",
+      "ahRateB": "1.825",
+      "ouLine": "2 1/4",
+      "ouRateA": "1.85",
+      "ouRateB": "1.975"
+    },
+    {
+      "homeTeam": "jordan",
+      "awayTeam": "argentina",
+      "ahLine": "2 : 0",
+      "ahRateA": "1.85",
+      "ahRateB": "2.00",
+      "ouLine": "3",
+      "ouRateA": "1.90",
+      "ouRateB": "1.875"
+    }
+  ]
+}

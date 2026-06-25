@@ -17,6 +17,8 @@ try {
   // Ignore if .env file doesn't exist
 }
 
+import { getMatchOdds } from "./asianbookie-scraper.mjs";
+
 function getRecentForm(slug, display) {
   let formText = `- ${display}:\n`;
   let wcMatches = [];
@@ -36,7 +38,7 @@ function getRecentForm(slug, display) {
   try {
     const allData = JSON.parse(readFileSync(new URL("./data/results.json", import.meta.url), "utf8"));
     const played = allData.matches.filter(m => (m.homeSlug === slug || m.awaySlug === slug) && m.hg != null && m.ag != null);
-    recentMatches = played.slice(-3);
+    recentMatches = played.slice(-6);
   } catch(e) {}
 
   if (recentMatches.length > 0) {
@@ -72,21 +74,28 @@ export async function getMatchAnalysis(teamA, teamB, eloA, eloB, probs) {
 
   const formA = getRecentForm(teamA, displayA);
   const formB = getRecentForm(teamB, displayB);
+  
+  let realOdds = await getMatchOdds(teamA, teamB);
+  let oddsContext = realOdds 
+    ? `\n- Tỷ lệ cược thực tế (Live từ Asianbookie.net):\n${realOdds}\n`
+    : ``;
 
   const prompt = `Bạn là một nhà phân tích bóng đá chuyên nghiệp cấp cao.
 Vui lòng dự đoán tỷ số trận đấu giữa ${displayA} vs ${displayB} tại World Cup 2026.
 
 Hãy phân tích dựa trên các yếu tố sau (kết hợp với dữ kiện được cung cấp bên dưới):
-- Phong độ và thành tích gần đây của cả hai đội.
+- Phong độ 5–10 trận gần nhất và thành tích gần đây của cả hai đội.
+- Thành tích sân nhà/sân khách.
 - Lịch sử đối đầu (H2H) (nếu có trong chuỗi trận gần đây).
-- Lực lượng, đội hình dự kiến và chiến thuật của hai bên (dựa trên kiến thức chuyên môn của bạn).
+- Lực lượng, đội hình dự kiến, chấn thương, treo giò và chiến thuật của hai bên (dựa trên kiến thức chuyên môn của bạn).
+- Tỷ lệ cược hiện tại (Thông tin kèo đấu được tham khảo trên https://www.asianbookie.net/?classic=1&tz=7, nếu không có dữ liệu thực tế thì tự thiết lập kèo Châu Á và Tài/Xỉu dựa trên xG và tỷ lệ thắng của mô hình).
 - Các yếu tố khác (ví dụ: áp lực giải đấu, điều kiện sân bãi, sức mạnh hiện tại dựa trên chỉ số Elo).
 
 [DỮ LIỆU ĐẦU VÀO CHO PHÂN TÍCH]
 - Sức mạnh & Tỷ lệ dự đoán (Mô hình Dixon-Coles & Elo):
   + ${displayA}: Elo Rating ${eloA} | Tỷ lệ thắng: ${winPctA}% | xG (Bàn thắng kỳ vọng): ${xGA}
   + ${displayB}: Elo Rating ${eloB} | Tỷ lệ thắng: ${winPctB}% | xG (Bàn thắng kỳ vọng): ${xGB}
-  + Tỷ lệ hòa: ${drawPct}%
+  + Tỷ lệ hòa: ${drawPct}%${oddsContext}
 - Phong độ & Thành tích gần đây:
 ${formA}
 ${formB}
@@ -95,6 +104,7 @@ Sau khi phân tích, hãy đưa ra:
 - Kết quả trận đấu (Thắng/Hòa/Thua).
 - Tỷ số cụ thể.
 - Lý do chính cho dự đoán của bạn.
+- Kết luận & Lời khuyên: Dựa trên tỷ lệ cược của Asianbookie, đưa ra lời khuyên chi tiết cho kèo Châu Á (Asian Handicap) và kèo Tài Xỉu (Over/Under).
 
 Yêu cầu định dạng:
 Viết bằng Tiếng Việt, văn phong sắc sảo như một chuyên gia. Viết khoảng 250-400 từ.
